@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contato - Amor em Flor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #cc0000;
+            font-family: Arial, sans-serif;
+        }
+
+        .borda-esquerda {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background-color: #8b0000;
+            border-right: 3px solid #ff4444;
+        }
+
+        .borda-direita {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background-color: #8b0000;
+            border-left: 3px solid #ff4444;
+        }
+
+        .pagina {
+            margin: 0 30px;
+        }
+
+        .conteudo {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: #8b0000;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 4px solid #ff0000;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ffcccc;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #ff4444;
+        }
+
+        .logo-coracoes {
+            font-size: 20px;
+            color: #ff6666;
+            margin-top: 5px;
+        }
+
+        .slogan {
+            color: #ffaaaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .menu {
+            background-color: #6b0000;
+            padding: 0;
+            text-align: center;
+            border-bottom: 3px solid #ff0000;
+        }
+
+        .menu a {
+            display: inline-block;
+            color: #ffcccc;
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .menu a:hover {
+            background-color: #ff0000;
+            color: white;
+        }
+
+        .menu a.ativo {
+            background-color: #ff0000;
+            color: white;
+        }
+
+        /* BANNER DA PAGINA */
+        .banner-pagina {
+            background-color: #8b0000;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 4px solid #ff0000;
+        }
+
+        .banner-pagina h1 {
+            font-size: 40px;
+            color: #ffcccc;
+            margin-bottom: 10px;
+        }
+
+        .banner-pagina p {
+            color: #ffaaaa;
+            font-size: 18px;
+        }
+
+        /* AREA DE CONTATO */
+        .contato-area {
+            padding: 40px 0;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* INFORMACOES */
+        .info-box {
+            background-color: #8b0000;
+            border: 2px solid #ff4444;
+            padding: 30px;
+            width: 350px;
+        }
+
+        .info-box h2 {
+            color: #ffcccc;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 10px;
+        }
+
+        .info-item {
+            margin: 15px 0;
+            color: #ffaaaa;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .info-item strong {
+            color: #ffcccc;
+            display: block;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .info-item .icone {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+
+        /* FORMULARIO */
+        .form-box {
+            background-color: #8b0000;
+            border: 2px solid #ff4444;
+            padding: 30px;
+            width: 500px;
+        }
+
+        .form-box h2 {
+            color: #ffcccc;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 10px;
+        }
+
+        .form-box label {
+            display: block;
+            color: #ffcccc;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            margin-top: 15px;
+        }
+
+        .form-box input,
+        .form-box textarea,
+        .form-box select {
+            width: 100%;
+            padding: 10px;
+            background-color: #6b0000;
+            border: 1px solid #ff4444;
+            color: #ffcccc;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-box input::placeholder,
+        .form-box textarea::placeholder {
+            color: #ff9999;
+        }
+
+        .form-box textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-box button {
+            background-color: #ff0000;
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 3px solid #ffcccc;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .form-box button:hover {
+            background-color: #cc0000;
+        }
+
+        /* MAPA FAKE */
+        .mapa-area {
+            background-color: #6b0000;
+            text-align: center;
+            padding: 30px;
+            margin: 0 0 30px;
+            border-top: 3px solid #ff4444;
+            border-bottom: 3px solid #ff4444;
+        }
+
+        .mapa-area h2 {
+            color: #ffcccc;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .mapa-img {
+            width: 100%;
+            max-width: 900px;
+            height: 250px;
+            background-color: #8b0000;
+            border: 2px solid #ff4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .mapa-img p {
+            color: #ffcccc;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* HORARIOS */
+        .horarios {
+            background-color: #8b0000;
+            border: 2px solid #ff4444;
+            padding: 30px;
+            width: 350px;
+        }
+
+        .horarios h2 {
+            color: #ffcccc;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #ff4444;
+            padding-bottom: 10px;
+        }
+
+        .horarios table {
+            width: 100%;
+            color: #ffaaaa;
+            font-size: 14px;
+        }
+
+        .horarios table td {
+            padding: 8px 5px;
+            border-bottom: 1px solid #6b0000;
+        }
+
+        .horarios table td:first-child {
+            color: #ffcccc;
+            font-weight: bold;
+        }
+
+        /* RODAPE */
+        .rodape {
+            background-color: #4a0000;
+            color: #ffaaaa;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid #ff0000;
+            font-size: 14px;
+        }
+
+        .rodape h3 {
+            color: #ffcccc;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .rodape p {
+            margin: 5px 0;
+        }
+
+        .rodape .linha {
+            border-top: 1px solid #8b0000;
+            margin: 15px auto;
+            width: 80%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="borda-esquerda"></div>
+    <div class="borda-direita"></div>
+
+    <div class="pagina">
+        <div class="conteudo">
+
+            <!-- HEADER -->
+            <div class="header">
+                <div class="logo">&#10084; AMOR EM <span>FLOR</span> &#10084;</div>
+                <div class="logo-coracoes">&#9825; &#9825; &#9825;</div>
+                <div class="slogan">Os melhores presentes para quem você ama</div>
+            </div>
+
+            <!-- MENU -->
+            <div class="menu">
+                <a href="index.html">&#10084; Início</a>
+                <a href="produtos.html">&#10084; Produtos</a>
+                <a href="contato.html" class="ativo">&#10084; Contato</a>
+            </div>
+
+            <!-- BANNER DA PAGINA -->
+            <div class="banner-pagina">
+                <h1>&#10084; Fale Conosco &#10084;</h1>
+                <p>Estamos prontos para ajudar você a surpreender quem ama!</p>
+            </div>
+
+            <!-- AREA PRINCIPAL DE CONTATO -->
+            <div class="contato-area">
+
+                <!-- INFORMACOES DE CONTATO -->
+                <div class="info-box">
+                    <h2>&#128222; Informações de Contato</h2>
+
+                    <div class="info-item">
+                        <strong>&#128205; Endereço</strong>
+                         Taguatinga Sul<br>
+                        Taguatinga - DF, CEP: 72020-070
+                    </div>
+
+                    <div class="info-item">
+                        <strong>&#128222; Telefone</strong>
+                        (61) 1234-5678
+                    </div>
+
+                    <div class="info-item">
+                        <strong>&#128241; WhatsApp</strong>
+                        (61) 12345-6789
+                    </div>
+
+                    <div class="info-item">
+                        <strong>&#9993; E-mail</strong>
+                        contato@amorEmFlor.com.br
+                    </div>
+
+                    <div class="info-item">
+                        <strong>&#128247; Instagram</strong>
+                        @amorEmFlor_taguatinga
+                    </div>
+                </div>
+
+                <!-- FORMULARIO -->
+                <div class="form-box">
+                    <h2>&#10084; Envie uma Mensagem</h2>
+
+                    <label>Seu Nome:</label>
+                    <input type="text" placeholder="Digite seu nome aqui">
+
+                    <label>Seu E-mail:</label>
+                    <input type="email" placeholder="Digite seu e-mail">
+
+                    <label>Telefone:</label>
+                    <input type="text" placeholder="(61) 9xxxx-xxxx">
+
+                    <label>Assunto:</label>
+                    <select>
+                        <option>Quero fazer um pedido</option>
+                        <option>Dúvida sobre produtos</option>
+                        <option>Informações de entrega</option>
+                        <option>Outro assunto</option>
+                    </select>
+
+                    <label>Mensagem:</label>
+                    <textarea placeholder="Escreva sua mensagem aqui..."></textarea>
+
+                    <button type="button" onclick="alert('Mensagem enviada! Em breve entraremos em contato. ❤')">
+                        &#10084; ENVIAR MENSAGEM
+                    </button>
+                </div>
+
+                <!-- HORARIOS -->
+                <div class="horarios">
+                    <h2>&#128336; Horários</h2>
+                    <table>
+                        <tr>
+                            <td>Segunda</td>
+                            <td>9h às 20h</td>
+                        </tr>
+                        <tr>
+                            <td>Terça</td>
+                            <td>9h às 20h</td>
+                        </tr>
+                        <tr>
+                            <td>Quarta</td>
+                            <td>9h às 20h</td>
+                        </tr>
+                        <tr>
+                            <td>Quinta</td>
+                            <td>9h às 20h</td>
+                        </tr>
+                        <tr>
+                            <td>Sexta</td>
+                            <td>9h às 20h</td>
+                        </tr>
+                        <tr>
+                            <td>Sábado</td>
+                            <td>9h às 18h</td>
+                        </tr>
+                        <tr>
+                            <td>Domingo</td>
+                            <td>Fechado</td>
+                        </tr>
+                    </table>
+                    <br>
+                    <p style="color:#ff9999; font-size:13px; text-align:center;">
+                        &#10084; Entrega no mesmo dia para Taguatinga!
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- AREA DO MAPA -->
+            <div class="mapa-area">
+                <h2>&#128205; Nossa Localização em Taguatinga - DF</h2>
+                <div class="mapa-img">
+                    <p>&#128205; Taguatinga Sul, DF</p>
+                </div>
+                <p style="color:#ffaaaa; margin-top:15px; font-size:14px;">
+                    Estamos localizados no coração de Taguatinga! Fácil acesso e estacionamento gratuito.
+                </p>
+            </div>
+
+            <!-- RODAPE -->
+            <div class="rodape">
+                <h3>&#10084; AMOR EM FLOR &#10084;</h3>
+                <p>&#128205; Endereço: Taguatinga Sul, Taguatinga - DF</p>
+                <p>&#128222; Telefone: (61) 1234-5678 | WhatsApp: (61) 12345-6789</p>
+                <p>&#9993; Email: contato@amorEmFlor.com.br</p>
+                <div class="linha"></div>
+                <p>&#169; 2025 Amor em Flor - Todos os direitos reservados &#10084;</p>
+                <p>Horário: Segunda a Sábado das 9h às 20h</p>
+                <p>Trabalho Realizado por Davi Leal Correia - UCB</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

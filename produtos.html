@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Produtos - Amor em Flor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #cc0000;
+            font-family: Arial, sans-serif;
+        }
+
+        .borda-esquerda {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background-color: #8b0000;
+            border-right: 3px solid #ff4444;
+        }
+
+        .borda-direita {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background-color: #8b0000;
+            border-left: 3px solid #ff4444;
+        }
+
+        .pagina {
+            margin: 0 30px;
+        }
+
+        .conteudo {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: #8b0000;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 4px solid #ff0000;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ffcccc;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #ff4444;
+        }
+
+        .logo-coracoes {
+            font-size: 20px;
+            color: #ff6666;
+            margin-top: 5px;
+        }
+
+        .slogan {
+            color: #ffaaaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .menu {
+            background-color: #6b0000;
+            padding: 0;
+            text-align: center;
+            border-bottom: 3px solid #ff0000;
+        }
+
+        .menu a {
+            display: inline-block;
+            color: #ffcccc;
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .menu a:hover {
+            background-color: #ff0000;
+            color: white;
+        }
+
+        .menu a.ativo {
+            background-color: #ff0000;
+            color: white;
+        }
+
+        /* BANNER DA PAGINA */
+        .banner-pagina {
+            background-color: #8b0000;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 4px solid #ff0000;
+        }
+
+        .banner-pagina h1 {
+            font-size: 40px;
+            color: #ffcccc;
+            margin-bottom: 10px;
+        }
+
+        .banner-pagina p {
+            color: #ffaaaa;
+            font-size: 18px;
+        }
+
+        .categorias {
+            text-align: center;
+            padding: 25px 0;
+            background-color: #a00000;
+            border-bottom: 2px solid #ff4444;
+        }
+
+        .categorias span {
+            display: inline-block;
+            background-color: #6b0000;
+            color: #ffcccc;
+            padding: 8px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border: 1px solid #ff4444;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .categorias span:hover {
+            background-color: #ff0000;
+        }
+
+        .secao-titulo {
+            text-align: center;
+            padding: 30px 0 10px;
+            color: #ffcccc;
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .secao-linha {
+            border: none;
+            border-top: 2px solid #ff4444;
+            width: 200px;
+            margin: 0 auto 20px;
+        }
+
+        .produtos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 10px 0 40px;
+        }
+
+        .produto-card {
+            background-color: #8b0000;
+            border: 2px solid #ff4444;
+            width: 270px;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+
+        .produto-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .produto-card h3 {
+            color: #ffcccc;
+            font-size: 15px;
+            padding: 10px 10px 5px;
+        }
+
+        .produto-card .preco {
+            color: #ff6666;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 5px 0;
+        }
+
+        .produto-card .descricao {
+            color: #ffaaaa;
+            font-size: 13px;
+            padding: 0 10px 10px;
+        }
+
+        .produto-card .tag {
+            background-color: #ff0000;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 10px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .produto-card .btn-ver {
+            background-color: #ff0000;
+            color: white;
+            padding: 8px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .frete-gratis {
+            background-color: #6b0000;
+            text-align: center;
+            padding: 20px;
+            margin: 10px 0;
+            border-top: 3px solid #ff0000;
+            border-bottom: 3px solid #ff0000;
+        }
+
+        .frete-gratis p {
+            color: #ffcccc;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .frete-gratis span {
+            color: #ff6666;
+        }
+
+        .rodape {
+            background-color: #4a0000;
+            color: #ffaaaa;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid #ff0000;
+            font-size: 14px;
+        }
+
+        .rodape h3 {
+            color: #ffcccc;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .rodape p {
+            margin: 5px 0;
+        }
+
+        .rodape .linha {
+            border-top: 1px solid #8b0000;
+            margin: 15px auto;
+            width: 80%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="borda-esquerda"></div>
+    <div class="borda-direita"></div>
+
+    <div class="pagina">
+        <div class="conteudo">
+
+            <!-- HEADER -->
+            <div class="header">
+                <div class="logo">&#10084; AMOR EM <span>FLOR</span> &#10084;</div>
+                <div class="logo-coracoes">&#9825; &#9825; &#9825;</div>
+                <div class="slogan">Os melhores presentes para quem você ama</div>
+            </div>
+
+            <!-- MENU -->
+            <div class="menu">
+                <a href="index.html">&#10084; Início</a>
+                <a href="produtos.html" class="ativo">&#10084; Produtos</a>
+                <a href="contato.html">&#10084; Contato</a>
+            </div>
+
+            <!-- BANNER DA PAGINA -->
+            <div class="banner-pagina">
+                <h1>&#10084; Nossos Produtos &#10084;</h1>
+                <p>Presentes especiais para um amor especial</p>
+            </div>
+
+            <!-- CATEGORIAS -->
+            <div class="categorias">
+                <span> Todos</span>
+                <span> Flores</span>
+                <span> Chocolates</span>
+                <span> Joias</span>
+                <span> Pelúcias</span>
+                <span> Kits</span>
+            </div>
+
+            <!-- AVISO DE FRETE -->
+            <div class="frete-gratis">
+                <p>&#128666; FRETE GRÁTIS para <span>Taguatinga</span> em compras acima de R$ 100,00 &#10084;</p>
+            </div>
+
+            <!-- FLORES -->
+            <div class="secao-titulo"> Flores</div>
+            <hr class="secao-linha">
+
+            <div class="produtos">
+                <div class="produto-card">
+                    <div class="tag">&#10084; MAIS VENDIDO</div>
+                    <img src="https://acdn-us.mitiendanube.com/stores/006/481/435/products/design-sem-nome-2026-03-07t231613-661-e3fb1f1d9911b3b66517729361760871-1024-1024.webp"
+                        alt="Buquê 40 Rosas">
+                    <h3>Buquê com 40 Rosas Vermelhas</h3>
+                    <div class="descricao">Rosas fresquinhas para declarar seu amor de verdade!</div>
+                    <div class="preco">R$ 129,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+
+                <div class="produto-card">
+                    <img src="https://static.giulianaflores.com.br/images/product/26110gg.jpg?ims=405x405"
+                        alt="Buquê 12 Rosas">
+                    <h3>Buquê com 12 Rosas Clássico</h3>
+                    <div class="descricao">O clássico de todos os tempos. Nunca sai de moda!</div>
+                    <div class="preco">R$ 69,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+
+                <div class="produto-card">
+                    <div class="tag">&#10084; NOVIDADE</div>
+                    <img src="https://content2.udora.com.br/data/flowers/1000x1000/62/1766868798_78648862.jpg"
+                        alt="Rosas e Chocolates">
+                    <h3>Rosas + Caixa de Chocolates</h3>
+                    <div class="descricao">Combinação perfeita de amor e sabor em um só presente!</div>
+                    <div class="preco">R$ 179,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+            </div>
+
+            <!-- CHOCOLATES -->
+            <div class="secao-titulo"> Chocolates</div>
+            <hr class="secao-linha">
+
+            <div class="produtos">
+                <div class="produto-card">
+                    <div class="tag">&#10084; MAIS VENDIDO</div>
+                    <img src="https://jangoembalagens.cdn.magazord.com.br/img/2025/04/produto/9715/coracao-blister-1.jpg?ims=1000x1000"
+                        alt="Caixa Coração">
+                    <h3>Caixa de Bombons</h3>
+                    <div class="descricao">Bombons finos em formato de coração. Doce como você!</div>
+                    <div class="preco">R$ 79,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+
+                <div class="produto-card">
+                    <img src="https://down-br.img.susercontent.com/file/585a19924ed5910e358ae209680bb85a"
+                        alt="Kit Namorados">
+                    <h3>Kit Especial com Flores e Bombons</h3>
+                    <div class="descricao">O kit completo para ela se sentir a mais amada do mundo!</div>
+                    <div class="preco">R$ 149,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+
+                <div class="produto-card">
+                    <img src="https://images.tcdn.com.br/img/img_prod/1185960/cesta_romantica_madrid_359_1_1a8a96d9f7c980e99b076d07026d46f8.jpg"
+                        alt="Cesta Romantica">
+                    <h3>Cesta Romântica Completa</h3>
+                    <div class="descricao">Cesta com chocolates, vinhos e mimos especiais para o casal!</div>
+                    <div class="preco">R$ 229,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+            </div>
+
+            <!-- JOIAS E PELUCIAS -->
+            <div class="secao-titulo"> Joias &amp; Pelúcias</div>
+            <hr class="secao-linha">
+
+            <div class="produtos">
+                <div class="produto-card">
+                    <div class="tag">&#10084; MAIS VENDIDO</div>
+                    <img src="https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/deluxo/media/uploads/produtos/foto/bfgarcvp/39.jpg"
+                        alt="Colar Coracao">
+                    <h3>Colar Coração Zircônia Prata 925</h3>
+                    <div class="descricao">Para ela usar e lembrar de você todos os dias. Lindo demais!</div>
+                    <div class="preco">R$ 159,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+
+                <div class="produto-card">
+                    <img src="https://apaixonadosporpelucia.cdn.magazord.com.br/img/2018/12/produto/315/urso-de-pel-cia-40-cm-decore-branco.jpg?ims=800x800"
+                        alt="Urso Pelucia">
+                    <h3>Urso de Pelúcia</h3>
+                    <div class="descricao">Um abraço carinhoso pra ela guardar com muito amor!</div>
+                    <div class="preco">R$ 89,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+
+                <div class="produto-card">
+                    <div class="tag">&#10084; OFERTA</div>
+                    <img src="https://montecarlo.vtexassets.com/arquivos/ids/734660-1500-1500/NIM020346_1.jpg?v=638937297622130000"
+                        alt="Colar Prata">
+                    <h3>Colar Prata Coração</h3>
+                    <div class="descricao">Delicado e elegante. Um presente que ela vai amar usar!</div>
+                    <div class="preco">R$ 119,90</div>
+                    <a href="contato.html" class="btn-ver">COMPRAR &#10084;</a>
+                </div>
+            </div>
+
+            <!-- RODAPE -->
+            <div class="rodape">
+                <h3>&#10084; AMOR EM FLOR &#10084;</h3>
+                <p>&#128205; Endereço: Taguatinga Sul, Taguatinga - DF</p>
+                <p>&#128222; Telefone: (61) 12345-6789 | WhatsApp: (61) 12345-6789</p>
+                <p>&#9993; Email: contato@amorEmFlor.com.br</p>
+                <div class="linha"></div>
+                <p> Amor em Flor - Todos os direitos reservados</p>
+                <p>Horário: Segunda a Sábado das 9h às 20h</p>
+                <p>Trabalho Realizado por Davi Leal Correia - UCB</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

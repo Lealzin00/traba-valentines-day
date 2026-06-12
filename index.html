@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Amor em Flor - Dia dos Namorados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #cc0000;
+            font-family: Arial, sans-serif;
+        }
+
+        /* BORDAS LATERAIS */
+        .borda-esquerda {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background-color: #8b0000;
+            border-right: 3px solid #ff4444;
+        }
+
+        .borda-direita {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background-color: #8b0000;
+            border-left: 3px solid #ff4444;
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .pagina {
+            margin: 0 30px;
+        }
+
+        .conteudo {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER E LOGO */
+        .header {
+            background-color: #8b0000;
+            padding: 15px 0;
+            text-align: center;
+            border-bottom: 4px solid #ff0000;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ffcccc;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #ff4444;
+        }
+
+        .logo-coracoes {
+            font-size: 20px;
+            color: #ff6666;
+            margin-top: 5px;
+        }
+
+        .slogan {
+            color: #ffaaaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* MENU DE NAVEGACAO */
+        .menu {
+            background-color: #6b0000;
+            padding: 0;
+            text-align: center;
+            border-bottom: 3px solid #ff0000;
+        }
+
+        .menu a {
+            display: inline-block;
+            color: #ffcccc;
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .menu a:hover {
+            background-color: #ff0000;
+            color: white;
+        }
+
+        .menu a.ativo {
+            background-color: #ff0000;
+            color: white;
+        }
+
+        /* BANNER */
+        .banner {
+            background-color: #8b0000;
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 4px solid #ff0000;
+            background-image: linear-gradient(to bottom, #8b0000, #6b0000);
+        }
+
+        .banner h1 {
+            font-size: 52px;
+            color: #ffcccc;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px #000000;
+        }
+
+        .banner p {
+            font-size: 22px;
+            color: #ffaaaa;
+            margin-bottom: 25px;
+        }
+
+        .banner .btn-comprar {
+            background-color: #ff0000;
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border: 3px solid #ffcccc;
+        }
+
+        .banner .btn-comprar:hover {
+            background-color: #cc0000;
+        }
+
+        /* SECAO DE PRODUTOS */
+        .secao-titulo {
+            text-align: center;
+            padding: 30px 0 10px;
+            color: #ffcccc;
+            font-size: 32px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .secao-subtitulo {
+            text-align: center;
+            color: #ffaaaa;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* GRADE DE PRODUTOS */
+        .produtos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 10px 0 40px;
+        }
+
+        .produto-card {
+            background-color: #8b0000;
+            border: 2px solid #ff4444;
+            width: 270px;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+
+        .produto-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .produto-card h3 {
+            color: #ffcccc;
+            font-size: 16px;
+            padding: 10px 10px 5px;
+        }
+
+        .produto-card .preco {
+            color: #ff6666;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 5px 0;
+        }
+
+        .produto-card .descricao {
+            color: #ffaaaa;
+            font-size: 13px;
+            padding: 0 10px 10px;
+        }
+
+        .produto-card .btn-ver {
+            background-color: #ff0000;
+            color: white;
+            padding: 8px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        /* SECAO MENSAGEM */
+        .mensagem-especial {
+            background-color: #6b0000;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 3px solid #ff0000;
+            border-bottom: 3px solid #ff0000;
+            margin: 20px 0;
+        }
+
+        .mensagem-especial h2 {
+            color: #ffcccc;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .mensagem-especial p {
+            color: #ffaaaa;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        /* RODAPE */
+        .rodape {
+            background-color: #4a0000;
+            color: #ffaaaa;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid #ff0000;
+            font-size: 14px;
+        }
+
+        .rodape h3 {
+            color: #ffcccc;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .rodape p {
+            margin: 5px 0;
+        }
+
+        .rodape .linha {
+            border-top: 1px solid #8b0000;
+            margin: 15px auto;
+            width: 80%;
+        }
+    </style>*/
+</head>
+
+<body>
+
+    <!-- BORDAS LATERAIS -->
+    <div class="borda-esquerda"></div>
+    <div class="borda-direita"></div>
+
+    <div class="pagina">
+        <div class="conteudo">
+
+            <!-- HEADER COM LOGO -->
+            <div class="header">
+                <div class="logo">&#10084; AMOR EM <span>FLOR</span> &#10084;</div>
+                <div class="logo-coracoes">&#9825; &#9825; &#9825;</div>
+                <div class="slogan">Os melhores presentes para quem você ama</div>
+            </div>
+
+            <!-- MENU DE NAVEGACAO -->
+            <div class="menu">
+                <a href="index.html" class="ativo">&#10084; Início</a>
+                <a href="produtos.html">&#10084; Produtos</a>
+                <a href="contato.html">&#10084; Contato</a>
+            </div>
+
+            <!-- BANNER PRINCIPAL -->
+            <div class="banner">
+                <h1>&#10084; Dia dos Namorados &#10084;</h1>
+                <p>Surpreenda quem você ama com presentes inesquecíveis!</p>
+                <p style="font-size:16px; color:#ff9999;">Porque o amor merece ser celebrado todos os dias &#10084;</p>
+                <br>
+                <a href="produtos.html" class="btn-comprar">&#10084; VER PRESENTES AGORA &#10084;</a>
+            </div>
+
+            <!-- TITULO DA SECAO -->
+            <div class="secao-titulo">&#10084; Presentes em Destaque &#10084;</div>
+            <div class="secao-subtitulo">Escolha com amor, presenteie com o coração</div>
+
+            <!-- PRODUTOS EM DESTAQUE -->
+            <div class="produtos">
+
+                <div class="produto-card">
+                    <img src="https://joinvillefloricultura.com.br/wp-content/uploads/2021/04/arranjos-floricultura-joinville-flores-6-e1618798059700.jpeg"
+                        alt="Buquê de Rosas">
+                    <h3>Buquê de Rosas Vermelhas</h3>
+                    <div class="descricao">40 rosas frescas para declarar seu amor de forma apaixonante!</div>
+                    <div class="preco">R$ 129,90</div>
+                    <a href="produtos.html" class="btn-ver">VER MAIS</a>
+                </div>
+
+                <div class="produto-card">
+                    <img src="https://mitesser.com.br/cdn/shop/files/IMG_7419.jpg?v=1716507979&width=713"
+                        alt="Caixa de Chocolates">
+                    <h3>Caixa de Chocolates Coração</h3>
+                    <div class="descricao">Bombons finos em formato de coração. Doce como o seu amor!</div>
+                    <div class="preco">R$ 79,90</div>
+                    <a href="produtos.html" class="btn-ver">VER MAIS</a>
+                </div>
+
+                <div class="produto-card">
+                    <img src="https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/deluxo/media/uploads/produtos/foto/bfgarcvp/39.jpg"
+                        alt="Colar Coração">
+                    <h3>Colar Coração</h3>
+                    <div class="descricao">Joia delicada em prata 925 para ela usar sempre com amor!</div>
+                    <div class="preco">R$ 159,90</div>
+                    <a href="produtos.html" class="btn-ver">VER MAIS</a>
+                </div>
+
+                <div class="produto-card">
+                    <img src="https://apaixonadosporpelucia.cdn.magazord.com.br/img/2018/12/produto/315/urso-de-pel-cia-40-cm-decore-branco.jpg?ims=800x800"
+                        alt="Urso de Pelúcia">
+                    <h3>Urso de Pelúcia</h3>
+                    <div class="descricao">Um abraço quentinho mesmo quando você não pode estar por perto!</div>
+                    <div class="preco">R$ 89,90</div>
+                    <a href="produtos.html" class="btn-ver">VER MAIS</a>
+                </div>
+
+            </div>
+
+            <!-- MENSAGEM ESPECIAL -->
+            <div class="mensagem-especial">
+                <h2>&#10084; O Amor Está nos Detalhes &#10084;</h2>
+                <p>Não deixe esse dia passar em branco. Mostre o quanto você se importa com um presente que vem direto
+                    do coração. Frete grátis para Taguatinga!</p>
+                <a href="produtos.html" class="btn-comprar">&#10084; PRESENTEAR AGORA</a>
+            </div>
+
+            <!-- RODAPE -->
+            <div class="rodape">
+                <h3>&#10084; AMOR EM FLOR &#10084;</h3>
+                <p>&#128205; Endereço: QS 7, Lote 30 - Taguatinga Sul, Taguatinga - DF</p>
+                <p>&#128222; Telefone: (61) 1234-5678 | WhatsApp: (61) 91234-5678</p>
+                <p>&#9993; Email: contato@amorEmFlor.com.br</p>
+                <div class="linha"></div>
+                <p>&#169; 2025 Amor em Flor - Todos os direitos reservados &#10084;</p>
+                <p>Horário: Segunda a Sábado das 9h às 20h</p>
+                <p>Trabalho Realizado por Davi Leal Correia - UCB</p>
+            </div>
+
+        </div><!-- fim conteudo -->
+    </div><!-- fim pagina -->
+
+</body>
+
+</html>
